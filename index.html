@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Healthcare AI Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+background:linear-gradient(135deg,#43E6E1,#4CC9F0,#5B5FEF);
+overflow:hidden;
+
+}
+
+/* Background Circles */
+
+body::before{
+
+content:'';
+position:absolute;
+width:420px;
+height:420px;
+background:rgba(255,255,255,.15);
+border-radius:50%;
+top:-120px;
+left:-120px;
+
+}
+
+body::after{
+
+content:'';
+position:absolute;
+width:320px;
+height:320px;
+background:rgba(255,255,255,.10);
+border-radius:50%;
+bottom:-100px;
+right:-100px;
+
+}
+
+/* Main Container */
+
+.container{
+
+width:1100px;
+height:650px;
+background:#fff;
+border-radius:25px;
+overflow:hidden;
+display:flex;
+box-shadow:0 20px 50px rgba(0,0,0,.25);
+
+}
+
+/* Left Panel */
+
+.left{
+
+width:50%;
+background:linear-gradient(180deg,#59F2EA,#42C8F5);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:40px;
+
+}
+
+.left img{
+
+width:340px;
+animation:float 4s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-15px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+.left h1{
+
+margin-top:20px;
+font-size:34px;
+color:#fff;
+font-weight:700;
+
+}
+
+.left p{
+
+margin-top:12px;
+font-size:17px;
+color:#fff;
+text-align:center;
+line-height:28px;
+
+}
+
+/* Right Panel */
+
+.right{
+
+width:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:50px;
+
+}
+
+.login-box{
+
+width:100%;
+max-width:400px;
+
+}
+
+.login-box h2{
+
+font-size:38px;
+font-weight:700;
+color:#333;
+
+}
+
+.login-box p{
+
+margin-top:10px;
+color:#777;
+margin-bottom:30px;
+
+}
+
+.input-group{
+
+margin-bottom:20px;
+
+}
+
+.input-group label{
+
+display:block;
+margin-bottom:8px;
+font-weight:600;
+color:#444;
+
+}
+
+.input-group input{
+
+width:100%;
+padding:15px;
+border:2px solid #ddd;
+border-radius:12px;
+font-size:16px;
+transition:.3s;
+
+}
+
+.input-group input:focus{
+
+outline:none;
+border-color:#42C8F5;
+
+}
+
+.input-group input:hover{
+
+border-color:#5B5FEF;
+
+}
+
+.input-group input::placeholder{
+
+color:#999;
+
+}
+
+.forgot{
+
+text-align:right;
+margin-bottom:25px;
+
+}
+
+.forgot a{
+
+text-decoration:none;
+color:#42C8F5;
+font-size:14px;
+font-weight:500;
+
+}
+
+.forgot a:hover{
+
+text-decoration:underline;
+
+}
+
+.login-btn{
+
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:linear-gradient(90deg,#42C8F5,#5B5FEF);
+color:#fff;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+
+}
+
+.login-btn:hover{
+
+transform:translateY(-3px);
+box-shadow:0 10px 25px rgba(91,95,239,.35);
+
+}
+
+.bottom{
+
+margin-top:25px;
+text-align:center;
+color:#666;
+font-size:14px;
+
+}
+
+.bottom a{
+
+text-decoration:none;
+color:#42C8F5;
+font-weight:600;
+
+}
+
+.bottom a:hover{
+
+text-decoration:underline;
+
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+
+.container{
+
+width:95%;
+height:auto;
+flex-direction:column;
+
+}
+
+.left{
+
+width:100%;
+padding:30px;
+
+}
+
+.right{
+
+width:100%;
+padding:35px;
+
+}
+
+.left img{
+
+width:240px;
+
+}
+
+.left h1{
+
+font-size:28px;
+
+}
+
+.login-box{
+
+max-width:100%;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.left img{
+
+width:180px;
+
+}
+
+.login-box h2{
+
+font-size:28px;
+
+}
+
+.input-group input{
+
+padding:13px;
+
+}
+
+.login-btn{
+
+padding:14px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Left Panel -->
+
+<div class="left">
+
+<img src="images/doctor.png" alt="doctor">
+
+<h1>Healthcare AI Portal</h1>
+
+<p>
+Secure Patient Management System<br>
+AI Powered User Experience
+</p>
+
+</div>
+
+<!-- Right Panel -->
+
+<div class="right">
+
+<div class="login-box">
+
+<h2>Welcome Back</h2>
+
+<p>Sign in to continue</p>
+
+<form action="login.php" method="POST">
+
+<div class="input-group">
+
+<label>Username</label>
+
+<input
+type="text"
+name="username"
+placeholder="Enter Username"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>Password</label>
+
+<input
+type="password"
+name="password"
+placeholder="Enter Password"
+required>
+
+</div>
+
+<div class="forgot">
+
+<a href="#">Forgot Password?</a>
+
+</div>
+
+<button
+type="submit"
+class="login-btn">
+
+LOGIN
+
+</button>
+
+</form>
+
+<div class="bottom">
+
+Healthcare AI Powered UX Portal
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// Fade in animation
+
+window.onload = function(){
+
+document.querySelector(".container").style.opacity="0";
+
+setTimeout(function(){
+
+document.querySelector(".container").style.transition="1s";
+document.querySelector(".container").style.opacity="1";
+
+},200);
+
+};
+
+// Input Animation
+
+const inputs=document.querySelectorAll("input");
+
+inputs.forEach(input=>{
+
+input.addEventListener("focus",function(){
+
+this.style.boxShadow="0 0 15px rgba(66,200,245,.4)";
+
+});
+
+input.addEventListener("blur",function(){
+
+this.style.boxShadow="none";
+
+});
+
+});
+
+// Button Click Effect
+
+const btn=document.querySelector(".login-btn");
+
+btn.addEventListener("click",function(){
+
+btn.innerHTML="Logging in...";
+
+});
+
+</script>
+
+</body>
+</html>

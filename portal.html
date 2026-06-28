@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI Healthcare Claims Portal</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+display:flex;
+background:#f4f6f9;
+}
+
+
+/* Sidebar */
+
+.sidebar{
+
+width:250px;
+height:100vh;
+background:#1e3a8a;
+color:white;
+padding:20px;
+
+}
+
+
+.sidebar h2{
+
+text-align:center;
+
+}
+
+
+.sidebar button{
+
+width:100%;
+padding:15px;
+margin:8px 0;
+border:none;
+border-radius:10px;
+background:#2563eb;
+color:white;
+font-size:16px;
+cursor:pointer;
+
+}
+
+
+.sidebar button:hover{
+
+background:#60a5fa;
+
+}
+
+
+
+/* Main */
+
+.main{
+
+flex:1;
+padding:30px;
+
+}
+
+
+.page{
+
+display:none;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 5px 15px gray;
+
+animation:show .5s;
+
+}
+
+
+@keyframes show{
+
+from{
+opacity:0;
+transform:scale(.8);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
+
+}
+
+
+
+.card{
+
+display:inline-block;
+background:white;
+padding:20px;
+margin:10px;
+width:180px;
+text-align:center;
+border-radius:15px;
+box-shadow:0 5px 15px gray;
+
+}
+
+
+.card h2{
+
+color:#2563eb;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+<div class="sidebar">
+
+
+<h2>AI Health Portal</h2>
+
+
+<button onclick="openPage('dashboard')">
+Dashboard
+</button>
+
+
+<button onclick="openPage('members')">
+Members
+</button>
+
+
+<button onclick="openPage('claims')">
+Claims
+</button>
+
+
+<button onclick="openPage('ai')">
+AI Analytics
+</button>
+
+
+<button onclick="openPage('reports')">
+Reports
+</button>
+
+
+<button onclick="openPage('settings')">
+Settings
+</button>
+
+
+<button onclick="openPage('logout')">
+Logout
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="main">
+
+
+
+<div id="dashboard" class="page">
+
+<h1>🏥 Dashboard</h1>
+
+<div class="card">
+
+<h2>10000</h2>
+<p>Total Members</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>5500</h2>
+<p>Total Claims</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>2300</h2>
+<p>Active Users</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>₹50L</h2>
+<p>Revenue</p>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div id="members" class="page">
+
+
+<h1>👥 Members Page</h1>
+
+<p>Total Registered Members : 10000</p>
+
+<p>Active Members : 8500</p>
+
+<p>New Members This Month : 500</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div id="claims" class="page">
+
+
+<h1>📄 Claims Page</h1>
+
+
+<p>Total Claims : 5500</p>
+
+<p>Approved Claims : 4200</p>
+
+<p>Pending Claims : 900</p>
+
+<p>Rejected Claims : 400</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div id="ai" class="page">
+
+
+<h1>🤖 AI Analytics Page</h1>
+
+
+<p>
+AI Prediction: Claims will increase by 15%.
+</p>
+
+
+<p>
+Fraud Detection Accuracy : 95%
+</p>
+
+
+<p>
+AI Risk Analysis Completed
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div id="reports" class="page">
+
+
+<h1>📊 Reports Page</h1>
+
+
+<p>Monthly Claim Report</p>
+
+<p>Revenue Report</p>
+
+<p>AI Performance Report</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div id="settings" class="page">
+
+
+<h1>⚙ Settings Page</h1>
+
+
+<p>User Management</p>
+
+<p>Notification Settings</p>
+
+<p>System Configuration</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div id="logout" class="page">
+
+
+<h1>🚪 Logout</h1>
+
+
+<p>You have logged out successfully.</p>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+function openPage(page){
+
+
+let pages=document.getElementsByClassName("page");
+
+
+for(let i=0;i<pages.length;i++){
+
+pages[i].style.display="none";
+
+}
+
+
+
+document.getElementById(page).style.display="block";
+
+
+}
+
+
+
+openPage("dashboard");
+
+
+</script>
+
+
+
+</body>
+
+</html>

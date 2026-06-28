@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Health Records Management</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: lightblue;
+    margin: 20px;
+    text-align: center;
+}
+
+.container{
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+
+h1{
+    color: #0077cc;
+}
+
+input, textarea{
+    width: 90%;
+    padding: 10px;
+    margin: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button{
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    margin: 2px;
+}
+
+.saveBtn{
+    background: #0077cc;
+}
+
+.editBtn{
+    background: green;
+}
+
+.deleteBtn{
+    background: red;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table, th, td{
+    border: 1px solid black;
+}
+
+th{
+    background: #0077cc;
+    color: white;
+}
+
+th, td{
+    padding: 10px;
+}
+
+.error{
+    color: red;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Patient Health Records Management</h1>
+
+<h2>Store Patient Medical Records</h2>
+
+<input type="text" id="name" placeholder="Patient Name">
+<div id="nameError" class="error"></div>
+
+<input type="number" id="age" placeholder="Age">
+<div id="ageError" class="error"></div>
+
+<textarea id="history" rows="4" placeholder="Enter Medical History"></textarea>
+
+<div id="historyError" class="error"></div>
+
+<h2>Upload Reports & Prescriptions</h2>
+
+<input type="file" id="report"><br><br>
+
+<button class="saveBtn" onclick="saveRecord()">Save Record</button>
+
+<h2>View Medical History</h2>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Medical History</th>
+<th>Report</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="recordTable"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+function saveRecord(){
+
+    let name = document.getElementById("name").value.trim();
+    let age = document.getElementById("age").value;
+    let history = document.getElementById("history").value.trim();
+
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("ageError").innerHTML = "";
+    document.getElementById("historyError").innerHTML = "";
+
+    let valid = true;
+
+    if(!/^[A-Za-z ]+$/.test(name)){
+        document.getElementById("nameError").innerHTML =
+        "Invalid Name! Only letters allowed.";
+        valid = false;
+    }
+
+    if(age === "" || age < 1 || age > 120){
+        document.getElementById("ageError").innerHTML =
+        "Invalid Age! Enter age between 1 and 120.";
+        valid = false;
+    }
+
+    if(history.length < 10){
+        document.getElementById("historyError").innerHTML =
+        "Medical History must contain at least 10 characters.";
+        valid = false;
+    }
+
+    if(!valid){
+        return;
+    }
+
+    let reportInput = document.getElementById("report");
+
+    let reportName = reportInput.files.length > 0
+        ? reportInput.files[0].name
+        : "No File Uploaded";
+
+    let patient = {
+        name:name,
+        age:age,
+        history:history,
+        report:reportName
+    };
+
+    let records =
+    JSON.parse(localStorage.getItem("patients")) || [];
+
+    records.push(patient);
+
+    localStorage.setItem(
+        "patients",
+        JSON.stringify(records)
+    );
+
+    alert("Patient Record Saved Successfully!");
+
+    clearForm();
+
+    displayRecords();
+}
+
+function displayRecords(){
+
+    let records =
+    JSON.parse(localStorage.getItem("patients")) || [];
+
+    let table =
+    document.getElementById("recordTable");
+
+    table.innerHTML = "";
+
+    records.forEach((patient,index)=>{
+
+        table.innerHTML += `
+        <tr>
+            <td>${patient.name}</td>
+            <td>${patient.age}</td>
+            <td>${patient.history}</td>
+            <td>${patient.report}</td>
+            <td>
+                <button class="editBtn"
+                onclick="editRecord(${index})">
+                Edit
+                </button>
+
+                <button class="deleteBtn"
+                onclick="deleteRecord(${index})">
+                Delete
+                </button>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+function deleteRecord(index){
+
+    let records =
+    JSON.parse(localStorage.getItem("patients")) || [];
+
+    if(confirm("Delete this patient record?")){
+
+        records.splice(index,1);
+
+        localStorage.setItem(
+            "patients",
+            JSON.stringify(records)
+        );
+
+        displayRecords();
+    }
+}
+
+function editRecord(index){
+
+    let records =
+    JSON.parse(localStorage.getItem("patients")) || [];
+
+    let patient = records[index];
+
+    document.getElementById("name").value =
+    patient.name;
+
+    document.getElementById("age").value =
+    patient.age;
+
+    document.getElementById("history").value =
+    patient.history;
+
+    records.splice(index,1);
+
+    localStorage.setItem(
+        "patients",
+        JSON.stringify(records)
+    );
+
+    displayRecords();
+}
+
+function clearForm(){
+
+    document.getElementById("name").value = "";
+    document.getElementById("age").value = "";
+    document.getElementById("history").value = "";
+    document.getElementById("report").value = "";
+}
+
+displayRecords();
+
+</script>
+
+</body>
+</html>
